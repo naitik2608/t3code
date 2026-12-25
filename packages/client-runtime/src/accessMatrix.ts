@@ -651,6 +651,15 @@ const linkRowKey = (environmentId: EnvironmentId, linkId: string) =>
 export const hasOpenAccessLinks = (environments: ReadonlyArray<AccessEnvironment>) =>
   environments.some(({ lists }) => lists !== null && lists.pairingLinks.length > 0);
 
+/** Whether a pairing-link page needs to say that it cannot confirm the link's status. */
+export function shouldShowPairingLinkStatusWarning(
+  connected: boolean,
+  canRead: boolean,
+  hasError: boolean,
+): boolean {
+  return !connected || !canRead || hasError;
+}
+
 /** How long a link still works, in whole minutes, hours or days. */
 export function openLinkLeft(leftMs: number): string | Msg {
   const minutes = Math.floor(leftMs / 60_000);

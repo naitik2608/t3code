@@ -4,6 +4,7 @@ import {
   type AccessEnvironment,
   grantedPermissionsLabel,
   openLinkLeft,
+  shouldShowPairingLinkStatusWarning,
 } from "@t3tools/client-runtime/access-matrix";
 import { toServerClock } from "@t3tools/client-runtime/clock";
 import { createdPairingLinksAtom } from "@t3tools/client-runtime/created-pairing-links";
@@ -39,7 +40,6 @@ import { SettingsSection } from "../components/SettingsSection";
 import { SettingsSelectRow } from "../components/SettingsSelectRow";
 import { useForgetEndedPairingLinks } from "./accessClients";
 import { PermissionTable } from "./PermissionTable";
-import { shouldShowPairingLinkStatusWarning } from "./pairing-link-status.logic";
 import { useEnvironmentAccess, usePairingShareOptions } from "./useEnvironmentAccess";
 
 /**

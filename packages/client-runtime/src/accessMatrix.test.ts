@@ -23,6 +23,7 @@ import {
   otherClientsRevocationCopy,
   otherClientsTargets,
   revokeDevice,
+  shouldShowPairingLinkStatusWarning,
   withUnansweredPlaces,
 } from "./accessMatrix.ts";
 import type { EnvironmentPresentation } from "./connection/presentation.ts";
@@ -89,6 +90,19 @@ const summary = (environments: AccessEnvironment[], deviceKey?: string | null) =
       place.sessions.map(({ sessionId }) => String(sessionId)),
     ]),
   ]);
+
+describe("pairing link status warning", () => {
+  it.each([
+    { connected: false, canRead: true, hasError: false, expected: true },
+    { connected: true, canRead: false, hasError: false, expected: true },
+    { connected: true, canRead: true, hasError: true, expected: true },
+    { connected: true, canRead: true, hasError: false, expected: false },
+  ])("returns $expected for $connected, $canRead, $hasError", (input) => {
+    expect(shouldShowPairingLinkStatusWarning(input.connected, input.canRead, input.hasError)).toBe(
+      input.expected,
+    );
+  });
+});
 
 describe("access clients", () => {
   it("joins sessions by device key and keeps ones without a key apart", () => {
